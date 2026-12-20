@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.mozilla.audiocreate.rates" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <application android:debuggable="true" android:allowBackup="false"
+        android:label="OpenSL allocation probe" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="org.mozilla.audiocreate.ProbeActivity" android:exported="true" android:permission="android.permission.DUMP"
+            android:launchMode="singleTask" android:excludeFromRecents="true"
+            android:configChanges="keyboardHidden|keyboard|orientation|screenSize" />
+    </application>
+</manifest>
