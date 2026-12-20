@@ -1,0 +1,29 @@
+Firefox 162.0, Media playback profile, selected setup markers. Time in seconds relative to start of recording.
+setup 14.145 CubebStreamInit output stream rate 48000
+setup 14.151 cubeb_aaudio.cpp: AAudio setting power saving mode for stream
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream buffer capacity: 5772
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream buffer size: 5772
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream burst size: 1924
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream default buffer size: 5772
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream performance mode: 11
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream sample-rate: 48000
+setup 14.182 cubeb_aaudio.cpp: AAudio output stream sharing mode: 1
+setup 109.294 CubebStreamInit output stream rate 24000
+setup 109.295 cubeb_aaudio.cpp: AAudio setting low latency mode for stream
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream buffer capacity: 872
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream buffer size: 872
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream burst size: 436
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream default buffer size: 872
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream performance mode: 10
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream sample-rate: 24000
+setup 109.307 cubeb_aaudio.cpp: AAudio output stream sharing mode: 1
+setup 216.599 CubebStreamInit output stream rate 48000
+setup 216.6 cubeb_aaudio.cpp: AAudio setting power saving mode for stream
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream buffer capacity: 144
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream buffer size requested: 288, actual: 144
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream buffer size: 144
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream burst size: 144
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream default buffer size: 144
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream performance mode: 12
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream sample-rate: 48000
+setup 216.619 cubeb_aaudio.cpp: AAudio output stream sharing mode: 1

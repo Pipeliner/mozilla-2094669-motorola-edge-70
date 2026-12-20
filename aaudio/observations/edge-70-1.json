@@ -1,0 +1,192 @@
+{
+  "model": "motorola edge 70",
+  "buildDisplay": "A171WRH.35-24",
+  "androidSdk": 37,
+  "installationRunNumber": 1,
+  "schemaVersion": 1,
+  "status": "completed",
+  "trials": [
+    {
+      "name": "beforePrime",
+      "requestedPerformanceMode": 11,
+      "requestedCapacityFrames": null,
+      "requestedSampleRateHz": 48000,
+      "requestedUsage": "MEDIA",
+      "requestedDirection": "OUTPUT",
+      "requestedChannels": 2,
+      "requestedFormat": "PCM_FLOAT",
+      "result": {
+        "grantedPerformanceMode": 11,
+        "grantedSharingMode": 1,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "format": 2,
+        "usage": 1,
+        "deviceId": 3,
+        "burstFrames": 1924,
+        "capacityFrames": 5772,
+        "initialSizeFrames": 5772,
+        "setTwoBursts": {
+          "requestedFrames": 3848,
+          "beforeFrames": 5772,
+          "returnValue": 3848,
+          "afterFrames": 3848
+        },
+        "set4800Frames": {
+          "requestedFrames": 4800,
+          "beforeFrames": 3848,
+          "returnValue": 4800,
+          "afterFrames": 4800
+        },
+        "finalSizeFrames": 4800,
+        "stateAfterOpen": 2,
+        "stateBeforeClose": 2,
+        "framesWrittenBeforeClose": 0,
+        "framesReadBeforeClose": 0,
+        "callbackCount": 0,
+        "startCalls": 0,
+        "closeResult": 0
+      },
+      "androidTrackCreate": {
+        "sampleRate": "48000",
+        "flags": "AUDIO_OUTPUT_FLAG_DEEP_BUFFER",
+        "frameCount": "5772",
+        "originalFlags": "AUDIO_OUTPUT_FLAG_DEEP_BUFFER"
+      }
+    },
+    {
+      "name": "lowLatencyPrime",
+      "requestedPerformanceMode": 12,
+      "requestedCapacityFrames": null,
+      "requestedSampleRateHz": null,
+      "requestedUsage": null,
+      "requestedDirection": null,
+      "requestedChannels": null,
+      "requestedFormat": null,
+      "result": {
+        "grantedPerformanceMode": 12,
+        "grantedSharingMode": 1,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "format": 2,
+        "usage": 1,
+        "deviceId": 3,
+        "burstFrames": 144,
+        "capacityFrames": 1152,
+        "initialSizeFrames": 1152,
+        "setTwoBursts": null,
+        "set4800Frames": null,
+        "finalSizeFrames": 1152,
+        "stateAfterOpen": 2,
+        "stateBeforeClose": 2,
+        "framesWrittenBeforeClose": 0,
+        "framesReadBeforeClose": 0,
+        "callbackCount": 0,
+        "startCalls": 0,
+        "closeResult": 0
+      },
+      "androidTrackCreate": {
+        "sampleRate": "48000",
+        "flags": "AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW",
+        "frameCount": "1152",
+        "originalFlags": "AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW"
+      }
+    },
+    {
+      "name": "afterPrime",
+      "requestedPerformanceMode": 11,
+      "requestedCapacityFrames": null,
+      "requestedSampleRateHz": 48000,
+      "requestedUsage": "MEDIA",
+      "requestedDirection": "OUTPUT",
+      "requestedChannels": 2,
+      "requestedFormat": "PCM_FLOAT",
+      "result": {
+        "grantedPerformanceMode": 12,
+        "grantedSharingMode": 1,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "format": 2,
+        "usage": 1,
+        "deviceId": 3,
+        "burstFrames": 144,
+        "capacityFrames": 144,
+        "initialSizeFrames": 144,
+        "setTwoBursts": {
+          "requestedFrames": 288,
+          "beforeFrames": 144,
+          "returnValue": 144,
+          "afterFrames": 144
+        },
+        "set4800Frames": {
+          "requestedFrames": 4800,
+          "beforeFrames": 144,
+          "returnValue": 144,
+          "afterFrames": 144
+        },
+        "finalSizeFrames": 144,
+        "stateAfterOpen": 2,
+        "stateBeforeClose": 2,
+        "framesWrittenBeforeClose": 0,
+        "framesReadBeforeClose": 0,
+        "callbackCount": 0,
+        "startCalls": 0,
+        "closeResult": 0
+      },
+      "androidTrackCreate": {
+        "sampleRate": "48000",
+        "flags": "AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW",
+        "frameCount": "144",
+        "originalFlags": "AUDIO_OUTPUT_FLAG_DEEP_BUFFER"
+      }
+    },
+    {
+      "name": "explicitCapacity",
+      "requestedPerformanceMode": 11,
+      "requestedCapacityFrames": 4800,
+      "requestedSampleRateHz": 48000,
+      "requestedUsage": "MEDIA",
+      "requestedDirection": "OUTPUT",
+      "requestedChannels": 2,
+      "requestedFormat": "PCM_FLOAT",
+      "result": {
+        "grantedPerformanceMode": 12,
+        "grantedSharingMode": 1,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "format": 2,
+        "usage": 1,
+        "deviceId": 3,
+        "burstFrames": 144,
+        "capacityFrames": 4800,
+        "initialSizeFrames": 4800,
+        "setTwoBursts": {
+          "requestedFrames": 288,
+          "beforeFrames": 4800,
+          "returnValue": 288,
+          "afterFrames": 288
+        },
+        "set4800Frames": {
+          "requestedFrames": 4800,
+          "beforeFrames": 288,
+          "returnValue": 4800,
+          "afterFrames": 4800
+        },
+        "finalSizeFrames": 4800,
+        "stateAfterOpen": 2,
+        "stateBeforeClose": 2,
+        "framesWrittenBeforeClose": 0,
+        "framesReadBeforeClose": 0,
+        "callbackCount": 0,
+        "startCalls": 0,
+        "closeResult": 0
+      },
+      "androidTrackCreate": {
+        "sampleRate": "48000",
+        "flags": "AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW",
+        "frameCount": "4800",
+        "originalFlags": "AUDIO_OUTPUT_FLAG_DEEP_BUFFER"
+      }
+    }
+  ]
+}

@@ -4,6 +4,10 @@
 
 The same 60-second WAV in Firefox 162.0 went from zero to 99 underruns after a silent Web Audio context. Android reported a capacity of just 144 frames at stream open. The browser test uses the default AAudio backend. The standalone test below isolates the allocation change using a different Android audio API.
 
+**AAudio capacity experiment** · [Native probe and two-phone comparison](aaudio/README.md) · [Firefox profiler setup messages](firefox/profile-setup.txt)
+
+On the affected Edge 70, asking for 4,800 frames at stream creation yielded 4,800 frames. Asking for that size after opening the 144-frame stream returned 144. This is a silent allocation test of the mitigation proposed in [Mozilla comment 8](https://bugzilla.mozilla.org/show_bug.cgi?id=2094669#c8).
+
 ## Standalone OpenSL ES test
 
 This probe opens three OpenSL ES output players under one Android app UID. The first and third request identical 48 kHz deep-buffer tracks. The middle player makes a 24 kHz low-latency request. All three players stay stopped with empty queues. Comparing the two deep-buffer grants tests whether the earlier request affects a later track. [Firefox bug 2094669, comment 6](https://bugzilla.mozilla.org/show_bug.cgi?id=2094669#c6)
