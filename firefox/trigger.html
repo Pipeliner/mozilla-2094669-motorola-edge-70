@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Web Audio trigger</title>
+<style>body{font:18px system-ui;margin:28px} button{font:inherit;padding:20px}</style>
+<button>Open 24 kHz AudioContext</button>
+<p id="result">No sound source is connected.</p>
+<script>
+document.querySelector('button').onclick = async function () {
+  this.disabled = true;
+  const status = document.getElementById('result');
+  const ctx = new AudioContext({sampleRate: 24000});
+  await ctx.resume();
+  status.textContent = ctx.state + ' at ' + ctx.sampleRate + ' Hz';
+  await new Promise(resolve => setTimeout(resolve, 1750));
+  await ctx.close();
+  status.textContent += ', now ' + ctx.state;
+};
+</script>

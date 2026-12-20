@@ -1,0 +1,86 @@
+Motorola Edge 70 XT2601-2, A171WRH.35-24, Firefox 162.0, default backend (AAudio), built-in speaker.
+Excerpts from adb shell dumpsys media.audio_flinger during the same 60 s Plain audio WAV before and after the Web Audio test.
+Unrelated clients, historical records and memory addresses omitted. PID/UID, session, port and track numbers correlate these excerpts.
+AudioFlinger reports underrun frames in the track table. The stop event in media.metrics counts underruns. These are different units.
+
+Before opening the AudioContext
+Output thread <address>, name AudioOut_1D, tid 2973, type 0 (MIXER):
+  I/O handle: 29
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 1920
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 15360 bytes
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Normal frame count: 1920
+  AudioStreamOut: <address> flags 0x8 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+  No FastMixer
+  1 Tracks of which 1 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+            188    yes   32158/  10395    1201     312 A  0x000 00000005 00000003  48000  3   1  2   -22     0     0     0          -22      false 0001EF00   5772    5772 A         0        0      false        false  282.14 t
+
+After closing the AudioContext
+Output thread <address>, name AudioOut_15, tid 2909, type 0 (MIXER):
+  I/O handle: 21
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 144
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 576 bytes
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Normal frame count: 864
+  AudioStreamOut: <address> flags 0x104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+  FastMixer thread <address> tid=2908  FastMixer command=MIX_WRITE writeSequence=334669 framesWritten=24096096
+  2 Tracks of which 1 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+    F1      192    yes   32158/  10395    1353     316 A  0x000 00000005 00000003  48000  3   1  2   -22     0     0     0          -22      false 00042700    144      32 f       720        0      false        false    7.00 t
+
+Later in the same playback
+Output thread <address>, name AudioOut_15, tid 2909, type 0 (MIXER):
+  I/O handle: 21
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 144
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 576 bytes
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Normal frame count: 864
+  AudioStreamOut: <address> flags 0x104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+  FastMixer thread <address> tid=2908  FastMixer command=MIX_WRITE writeSequence=346749 framesWritten=24965856
+  2 Tracks of which 1 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+    F1      192    yes   32158/  10395    1353     316 A  0x000 00000005 00000003  48000  3   1  2   -13     0     0     0          -13      false 001161F0    144     144 f      7200        0      false        false   10.00 t
+
+Correlated adb shell dumpsys media.metrics events in device local time (selected events, first stop only).
+The two intervening 48 kHz opens had no start event. The 24 kHz AudioContext had no source connected.
+
+ 2354: {audio.track.312, (12-21 03:15:34.038), (10395, 32158, 10395), (_allowUid=10395, event#=server.ctor, internalTrackId=188, streamType=AUDIO_STREAM_MUSIC, traits=)}
+ 2355: {audio.track.312, (12-21 03:15:34.042), (10395, 0, 10395), (auxEffectId=0, channelMask=3, codecProvenance=, contentType=AUDIO_CONTENT_TYPE_MUSIC, effective.playback.pitch=1.000000e+00, effective.playback.speed=1.000000e+00, effective.sampleRate=48000, encoding=AUDIO_FORMAT_PCM_FLOAT, event#=create, flags=AUDIO_OUTPUT_FLAG_DEEP_BUFFER, frameCount=5772, logSessionId=, originalFlags=AUDIO_OUTPUT_FLAG_DEEP_BUFFER, playback.pitch=1.000000e+00, playback.speed=1.000000e+00, playerIId=-1, routedDeviceId=3, routedDeviceIds=3, sampleRate=48000, selectedDeviceId=0, sessionId=1201, state=STATE_STOPPED, status#=0, threadId=29, trackId=312, usage=AUDIO_USAGE_MEDIA, volume.left=1.000000e+00, volume.right=1.000000e+00)}
+ 2359: {audio.track.312, (12-21 03:15:34.047), (10395, 0, 10395), (bufferCapacityFrames=5772, burstFrames=1924, channelCountHardware=2, direction=AAUDIO_DIRECTION_OUTPUT, encodingHardware=AUDIO_FORMAT_PCM_32_BIT, event#=open, performanceModeActual=AAUDIO_PERFORMANCE_MODE_POWER_SAVING, playerIId=575, sampleRateClient=48000, sampleRateHardware=48000, sharingModeActual=AAUDIO_SHARING_MODE_SHARED)}
+ 2361: {audio.track.312, (12-21 03:15:34.081), (10395, 0, 10395), (callerName=aaudio, event#=start, executionTimeNs=25400625, state=STATE_ACTIVE, status#=0)}
+ 2368: {audio.track.312, (12-21 03:16:33.985), (10395, 0, 10395), (bufferSizeFrames=5772, event#=stop, executionTimeNs=4394062, state=STATE_STOPPED, underrun=0)}
+
+ 2378: {audio.track.313, (12-21 03:17:09.117), (10395, 32158, 10395), (_allowUid=10395, event#=server.ctor, internalTrackId=189, streamType=AUDIO_STREAM_MUSIC, traits=)}
+ 2379: {audio.track.313, (12-21 03:17:09.122), (10395, 0, 10395), (auxEffectId=0, channelMask=3, codecProvenance=, contentType=AUDIO_CONTENT_TYPE_MUSIC, effective.playback.pitch=1.000000e+00, effective.playback.speed=1.000000e+00, effective.sampleRate=48000, encoding=AUDIO_FORMAT_PCM_FLOAT, event#=create, flags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, frameCount=1152, logSessionId=, originalFlags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, playback.pitch=1.000000e+00, playback.speed=1.000000e+00, playerIId=-1, routedDeviceId=3, routedDeviceIds=3, sampleRate=48000, selectedDeviceId=0, sessionId=1249, state=STATE_STOPPED, status#=0, threadId=21, trackId=313, usage=AUDIO_USAGE_MEDIA, volume.left=1.000000e+00, volume.right=1.000000e+00)}
+ 2383: {audio.track.313, (12-21 03:17:09.126), (10395, 0, 10395), (bufferCapacityFrames=1152, burstFrames=144, channelCountHardware=2, direction=AAUDIO_DIRECTION_OUTPUT, encodingHardware=AUDIO_FORMAT_PCM_16_BIT, event#=open, performanceModeActual=AAUDIO_PERFORMANCE_MODE_LOW_LATENCY, playerIId=583, sampleRateClient=48000, sampleRateHardware=48000, sharingModeActual=AAUDIO_SHARING_MODE_SHARED)}
+ 2385: {audio.track.313, (12-21 03:17:09.126), (10395, 0, 10395), (bufferSizeFrames=1152, event#=stop, executionTimeNs=3907, state=STATE_STOPPED, underrun=0)}
+
+ 2390: {audio.track.314, (12-21 03:17:09.151), (10395, 32158, 10395), (_allowUid=10395, event#=server.ctor, internalTrackId=190, streamType=AUDIO_STREAM_MUSIC, traits=)}
+ 2391: {audio.track.314, (12-21 03:17:09.154), (10395, 0, 10395), (auxEffectId=0, channelMask=3, codecProvenance=, contentType=AUDIO_CONTENT_TYPE_MUSIC, effective.playback.pitch=1.000000e+00, effective.playback.speed=1.000000e+00, effective.sampleRate=48000, encoding=AUDIO_FORMAT_PCM_FLOAT, event#=create, flags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, frameCount=1152, logSessionId=, originalFlags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, playback.pitch=1.000000e+00, playback.speed=1.000000e+00, playerIId=-1, routedDeviceId=3, routedDeviceIds=3, sampleRate=48000, selectedDeviceId=0, sessionId=1297, state=STATE_STOPPED, status#=0, threadId=21, trackId=314, usage=AUDIO_USAGE_MEDIA, volume.left=1.000000e+00, volume.right=1.000000e+00)}
+ 2395: {audio.track.314, (12-21 03:17:09.157), (10395, 0, 10395), (bufferCapacityFrames=1152, burstFrames=144, channelCountHardware=2, direction=AAUDIO_DIRECTION_OUTPUT, encodingHardware=AUDIO_FORMAT_PCM_16_BIT, event#=open, performanceModeActual=AAUDIO_PERFORMANCE_MODE_LOW_LATENCY, playerIId=591, sampleRateClient=48000, sampleRateHardware=48000, sharingModeActual=AAUDIO_SHARING_MODE_SHARED)}
+ 2397: {audio.track.314, (12-21 03:17:09.158), (10395, 0, 10395), (bufferSizeFrames=1152, event#=stop, executionTimeNs=2552, state=STATE_STOPPED, underrun=0)}
+
+ 2402: {audio.track.315, (12-21 03:17:09.168), (10395, 32158, 10395), (_allowUid=10395, event#=server.ctor, internalTrackId=191, streamType=AUDIO_STREAM_MUSIC, traits=)}
+ 2403: {audio.track.315, (12-21 03:17:09.170), (10395, 0, 10395), (auxEffectId=0, channelMask=3, codecProvenance=, contentType=AUDIO_CONTENT_TYPE_MUSIC, effective.playback.pitch=1.000000e+00, effective.playback.speed=1.000000e+00, effective.sampleRate=24000, encoding=AUDIO_FORMAT_PCM_FLOAT, event#=create, flags=AUDIO_OUTPUT_FLAG_RAW, frameCount=872, logSessionId=, originalFlags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, playback.pitch=1.000000e+00, playback.speed=1.000000e+00, playerIId=-1, routedDeviceId=3, routedDeviceIds=3, sampleRate=24000, selectedDeviceId=0, sessionId=1345, state=STATE_STOPPED, status#=0, threadId=21, trackId=315, usage=AUDIO_USAGE_MEDIA, volume.left=1.000000e+00, volume.right=1.000000e+00)}
+ 2407: {audio.track.315, (12-21 03:17:09.172), (10395, 0, 10395), (bufferCapacityFrames=872, burstFrames=436, channelCountHardware=2, direction=AAUDIO_DIRECTION_OUTPUT, encodingHardware=AUDIO_FORMAT_PCM_16_BIT, event#=open, performanceModeActual=AAUDIO_PERFORMANCE_MODE_NONE, playerIId=599, sampleRateClient=24000, sampleRateHardware=48000, sharingModeActual=AAUDIO_SHARING_MODE_SHARED)}
+ 2409: {audio.track.315, (12-21 03:17:09.194), (10395, 0, 10395), (callerName=aaudio, event#=start, executionTimeNs=21096250, state=STATE_ACTIVE, status#=0)}
+ 2411: {audio.track.315, (12-21 03:17:11.102), (10395, 0, 10395), (bufferSizeFrames=872, event#=stop, executionTimeNs=4230209, state=STATE_STOPPED, underrun=0)}
+
+ 2419: {audio.track.316, (12-21 03:18:56.476), (10395, 32158, 10395), (_allowUid=10395, event#=server.ctor, internalTrackId=192, streamType=AUDIO_STREAM_MUSIC, traits=)}
+ 2420: {audio.track.316, (12-21 03:18:56.480), (10395, 0, 10395), (auxEffectId=0, channelMask=3, codecProvenance=, contentType=AUDIO_CONTENT_TYPE_MUSIC, effective.playback.pitch=1.000000e+00, effective.playback.speed=1.000000e+00, effective.sampleRate=48000, encoding=AUDIO_FORMAT_PCM_FLOAT, event#=create, flags=AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW, frameCount=144, logSessionId=, originalFlags=AUDIO_OUTPUT_FLAG_DEEP_BUFFER, playback.pitch=1.000000e+00, playback.speed=1.000000e+00, playerIId=-1, routedDeviceId=3, routedDeviceIds=3, sampleRate=48000, selectedDeviceId=0, sessionId=1353, state=STATE_STOPPED, status#=0, threadId=21, trackId=316, usage=AUDIO_USAGE_MEDIA, volume.left=1.000000e+00, volume.right=1.000000e+00)}
+ 2424: {audio.track.316, (12-21 03:18:56.484), (10395, 0, 10395), (bufferCapacityFrames=144, burstFrames=144, channelCountHardware=2, direction=AAUDIO_DIRECTION_OUTPUT, encodingHardware=AUDIO_FORMAT_PCM_16_BIT, event#=open, performanceModeActual=AAUDIO_PERFORMANCE_MODE_LOW_LATENCY, playerIId=607, sampleRateClient=48000, sampleRateHardware=48000, sharingModeActual=AAUDIO_SHARING_MODE_SHARED)}
+ 2426: {audio.track.316, (12-21 03:18:56.505), (10395, 0, 10395), (callerName=aaudio, event#=start, executionTimeNs=18631719, state=STATE_ACTIVE, status#=0)}
+ 2494: {audio.track.316, (12-21 03:19:56.443), (10395, 0, 10395), (bufferSizeFrames=144, event#=stop, executionTimeNs=247708, state=STATE_STOPPED, underrun=99)}

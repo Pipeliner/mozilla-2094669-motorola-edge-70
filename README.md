@@ -1,5 +1,11 @@
 # Android speaker track allocation on the Motorola Edge 70
 
+**For Firefox maintainers** · [Reproduce the Web Audio trigger in Firefox](firefox/README.md) · [AudioFlinger and AAudio records](firefox/firefox-162-audioflinger.txt) · [Motorola thread](https://forums.lenovo.com/t5/motorola-edge-70/Edge-70-Android-17-Firefox-speaker-audio-crackles-after-an-earlier-low-latency-request/m-p/10057073)
+
+The same 60-second WAV in Firefox 162.0 went from zero to 99 underruns after a silent Web Audio context. Android reported a capacity of just 144 frames at stream open. The browser test uses the default AAudio backend. The standalone test below isolates the allocation change using a different Android audio API.
+
+## Standalone OpenSL ES test
+
 This probe opens three OpenSL ES output players under one Android app UID. The first and third request identical 48 kHz deep-buffer tracks. The middle player makes a 24 kHz low-latency request. All three players stay stopped with empty queues. Comparing the two deep-buffer grants tests whether the earlier request affects a later track. [Firefox bug 2094669, comment 6](https://bugzilla.mozilla.org/show_bug.cgi?id=2094669#c6)
 
 ## Build
