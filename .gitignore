@@ -1,0 +1,8 @@
+/out/
+/edge70-silent-*/
+__pycache__/
+*.py[cod]
+*.apk
+*.p12
+*.keystore
+*.idsig
